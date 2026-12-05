@@ -1,9 +1,9 @@
 import type { Spot } from '../types/poi'
 
 /**
- * Demo POIs around central Tokyo (and a few nearby hubs).
- * Replace via PoiProvider when a real Japan parenting-facility API is wired.
- * Coordinates are approximate for demo purposes only.
+ * Legacy demo POIs (central Tokyo). Production uses
+ * `tokyoYokohamaPois.json` via StaticPoiProvider / OverpassPoiProvider.
+ * Kept for offline demos and regression checks.
  */
 export const SAMPLE_SPOTS: Spot[] = [
   {

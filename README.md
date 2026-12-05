@@ -2,12 +2,11 @@
 
 近くの**ミルク用のお湯**と**授乳室**を探す、モバイルファーストの Web アプリ（日本語 UI）。
 
-デモ用のサンプル POI で動作します。位置情報が拒否された場合は東京駅周辺にフォールバックします。
+東京23区＋横浜市の公開データ由来 POI（1,000件超）を同梱。位置情報が拒否された場合は東京駅周辺にフォールバックします。
 
 ## 起動方法
 
 ```bash
-cd milk-nursing-map
 npm install
 npm run dev
 ```
@@ -25,15 +24,17 @@ npm run preview
 - タブ切替：すべて / ミルク用のお湯 / 授乳室
 - ジオロケーション（拒否時は東京駅、またはエリアチップで手動選択）
 - 距離・営業状態・Google Maps / Apple Maps への経路リンク
-- `PoiProvider` インターフェースで実 API 差し替え可能
+- `PoiProvider` で静的データ／Overpass ライブ／独自 API を差し替え可能
 
-## データ差し替え
+## データ
 
-`src/services/poiService.ts` の `SamplePoiProvider` を差し替え、`setPoiProvider()` で登録してください。型は `src/types/poi.ts` を参照。
+- 同梱: `src/data/tokyoYokohamaPois.json`
+- 出典・ライセンス・ギャップ: [`src/data/DATA_SOURCES.md`](src/data/DATA_SOURCES.md)
+- 再生成: `python3 scripts/build-pois.py`（要: 公式 XLSX を `/tmp/nukumi-poi/` に配置）
 
-## 日本の POI データ候補（未接続）
+デフォルト provider は `OverpassPoiProvider`（静的オープンデータを主、OSM Overpass で補完・キャッシュ付きフォールバック）。`setPoiProvider()` で差し替え可能。型は `src/types/poi.ts`。
 
-- OpenStreetMap Overpass（`amenity=baby_hatch` などは限定的。授乳室はタグがまちまち）
-- 自治体オープンデータ（子育て施設・公共施設）
-- 商業施設の公式ベビー休憩室一覧
-- 民間育児アプリ / API（利用規約・ライセンス要確認）
+## 公開
+
+- リポジトリ: https://github.com/ringwintertone/nukumi-map
+- ライブ: https://nukumi-map.apps.grok.bot
