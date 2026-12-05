@@ -40,8 +40,8 @@ export interface SpotWithDistance extends Spot {
 }
 
 /**
- * Pluggable POI provider. Swap SamplePoiProvider for a real API later
- * (e.g. OpenStreetMap Overpass, municipal open data, partner APIs).
+ * Pluggable POI provider. Default is OverpassPoiProvider over bundled
+ * Tokyo 23 / Yokohama open-data spots; swap via setPoiProvider().
  */
 export interface PoiProvider {
   searchNearby(params: NearbySearchParams): Promise<SpotWithDistance[]>
