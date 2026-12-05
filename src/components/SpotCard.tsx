@@ -37,15 +37,7 @@ export function SpotCard({ spot, selected, onSelect }: Props) {
     <article
       className={`spot-card${selected ? ' is-selected' : ''}`}
       onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onSelect?.()
-        }
-      }}
-      tabIndex={0}
-      role="button"
-      aria-pressed={selected}
+      data-selected={selected ? 'true' : 'false'}
     >
       <div className="spot-card__top">
         <div className="spot-card__meta">
