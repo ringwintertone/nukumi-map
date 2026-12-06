@@ -77,7 +77,7 @@ interface Props {
   spots: SpotWithDistance[]
   selectedId: string | null
   onSelect: (id: string) => void
-  /** Bumps when outer chrome resizes the map pane (e.g. search collapse). */
+  /** Bumps when outer chrome resizes the map pane (search collapse / detail). */
   layoutTick?: number
 }
 
