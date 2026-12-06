@@ -447,7 +447,13 @@ a {
     grid-template-columns 0.28s ease;
 }
 
-/* Detail open: shrink map, grow side pane (map stays visible). */
+/* List scrolled / search collapsed: map ~half of default list height. */
+.app--search-collapsed .app-main {
+  grid-template-rows: minmax(19vh, 23vh) minmax(0, 1fr);
+}
+
+/* Detail open: shrink map, grow side pane (map stays visible).
+   Wins over search-collapsed when both apply (same stack order). */
 .app--detail .app-main {
   grid-template-rows: minmax(22vh, 28vh) minmax(0, 1fr);
 }
@@ -941,7 +947,8 @@ a {
     padding: 0.85rem 1.4rem 0.75rem;
   }
 
-  .app-main {
+  .app-main,
+  .app--search-collapsed .app-main {
     grid-template-rows: none;
     grid-template-columns: 1.15fr 0.85fr;
   }
