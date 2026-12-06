@@ -1,4 +1,12 @@
-import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { CategoryTabs } from './components/CategoryTabs'
 import { FloorGuide } from './components/FloorGuide'
 import { Landing } from './components/Landing'
@@ -131,14 +139,25 @@ export default function App() {
     setDetailOpen(false)
   }, [])
 
+  const showDetail = Boolean(detailOpen && selectedSpot)
+  const layoutTick = (searchCollapsed ? 1 : 0) + (showDetail ? 2 : 0)
+
+  useEffect(() => {
+    if (!showDetail) return
+    const pane = sidePaneRef.current
+    if (pane) pane.scrollTop = 0
+  }, [showDetail, selectedId])
+
   if (phase === 'landing') {
     return <Landing onStart={startSearch} locating={locating} />
   }
 
-  const showDetail = detailOpen && selectedSpot
-
   return (
-    <div className={`app${searchCollapsed ? ' app--search-collapsed' : ''}`}>
+    <div
+      className={`app${searchCollapsed ? ' app--search-collapsed' : ''}${
+        showDetail ? ' app--detail' : ''
+      }`}
+    >
       <header className="app-header">
         <div className="app-header__brand">
           <button
@@ -199,7 +218,7 @@ export default function App() {
               spots={rankedSpots}
               selectedId={selectedId}
               onSelect={selectSpot}
-              layoutTick={searchCollapsed ? 1 : 0}
+              layoutTick={layoutTick}
             />
           </Suspense>
         </div>
@@ -212,11 +231,11 @@ export default function App() {
               onFloorChange={setUserFloor}
               guided={showDetail ? null : guided}
               onSelectGuided={selectSpot}
-              compact={Boolean(showDetail)}
+              compact={showDetail}
             />
           )}
 
-          {showDetail ? (
+          {showDetail && selectedSpot ? (
             <SpotDetail spot={selectedSpot} onClose={closeDetail} />
           ) : (
             <SpotList

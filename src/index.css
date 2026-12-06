@@ -442,6 +442,14 @@ a {
   min-height: 0;
   display: grid;
   grid-template-rows: minmax(38vh, 46vh) minmax(0, 1fr);
+  transition:
+    grid-template-rows 0.28s ease,
+    grid-template-columns 0.28s ease;
+}
+
+/* Detail open: shrink map, grow side pane (map stays visible). */
+.app--detail .app-main {
+  grid-template-rows: minmax(22vh, 28vh) minmax(0, 1fr);
 }
 
 .map-pane {
@@ -936,6 +944,11 @@ a {
   .app-main {
     grid-template-rows: none;
     grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .app--detail .app-main {
+    grid-template-rows: none;
+    grid-template-columns: 0.72fr 1.28fr;
   }
 
   .map-pane {
