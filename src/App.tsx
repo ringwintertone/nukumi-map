@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react'
 import { CategoryTabs } from './components/CategoryTabs'
 import { FloorGuide } from './components/FloorGuide'
 import { Landing } from './components/Landing'
@@ -9,6 +9,7 @@ import {
   type CategoryFilter,
   useNearbySpots,
 } from './hooks/useNearbySpots'
+import { useScrollCollapse } from './hooks/useScrollCollapse'
 import {
   findActiveVenue,
   nearestInVenue,
@@ -47,6 +48,9 @@ export default function App() {
     {},
   )
   const [detailOpen, setDetailOpen] = useState(false)
+  const sidePaneRef = useRef<HTMLDivElement>(null)
+  const { collapsed: searchCollapsed, expand: expandSearch, toggle: toggleSearch } =
+    useScrollCollapse(sidePaneRef, phase === 'finder')
 
   const { spots, loading, error } = useNearbySpots(center, category, query)
 
@@ -134,7 +138,7 @@ export default function App() {
   const showDetail = detailOpen && selectedSpot
 
   return (
-    <div className="app">
+    <div className={`app${searchCollapsed ? ' app--search-collapsed' : ''}`}>
       <header className="app-header">
         <div className="app-header__brand">
           <button
@@ -146,17 +150,41 @@ export default function App() {
             ぬくみマップ
           </button>
           <span className="app-header__tag">公開データ</span>
+          <button
+            type="button"
+            className="app-header__search-toggle"
+            onClick={toggleSearch}
+            aria-expanded={!searchCollapsed}
+            aria-controls="search-controls"
+          >
+            {searchCollapsed ? '検索を表示' : '検索をしまう'}
+          </button>
         </div>
-        <CategoryTabs value={category} onChange={setCategory} />
-        <LocationBar
-          query={query}
-          onQueryChange={setQuery}
-          source={source}
-          locationLabel={locationLabel}
-          onRelocate={relocate}
-          onSelectArea={selectArea}
-          locating={locating}
-        />
+        <div
+          id="search-controls"
+          className={`app-header__controls${searchCollapsed ? ' is-collapsed' : ''}`}
+          hidden={searchCollapsed}
+        >
+          <CategoryTabs value={category} onChange={setCategory} />
+          <LocationBar
+            query={query}
+            onQueryChange={setQuery}
+            source={source}
+            locationLabel={locationLabel}
+            onRelocate={relocate}
+            onSelectArea={selectArea}
+            locating={locating}
+          />
+        </div>
+        {searchCollapsed && (
+          <button
+            type="button"
+            className="app-header__collapsed-hint"
+            onClick={expandSearch}
+          >
+            ↑ 上にスクロール、またはタップで検索を再表示
+          </button>
+        )}
       </header>
 
       <main className="app-main">
@@ -171,11 +199,12 @@ export default function App() {
               spots={rankedSpots}
               selectedId={selectedId}
               onSelect={selectSpot}
+              layoutTick={searchCollapsed ? 1 : 0}
             />
           </Suspense>
         </div>
 
-        <div className="side-pane">
+        <div className="side-pane" ref={sidePaneRef}>
           {activeVenue && (
             <FloorGuide
               venue={activeVenue}

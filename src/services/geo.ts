@@ -38,20 +38,43 @@ export function formatDistance(meters: number): string {
   return `${(meters / 1000).toFixed(1)} km`
 }
 
-export function googleMapsDirectionsUrl(dest: GeoPoint, label?: string): string {
-  const destination = label
-    ? `${encodeURIComponent(label)}@${dest.lat},${dest.lng}`
-    : `${dest.lat},${dest.lng}`
+/**
+ * Google Maps walking directions to an exact lat/lng.
+ * Always use coordinates for `destination` — embedding `name@lat,lng` breaks resolution.
+ * `label` is unused for the URL but kept so call sites can stay readable.
+ */
+export function googleMapsDirectionsUrl(dest: GeoPoint, _label?: string): string {
+  // Build manually so destination keeps a literal comma (URLSearchParams encodes it as %2C).
+  const destination = `${dest.lat},${dest.lng}`
   return `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=walking`
 }
 
+/** Apple Maps walking directions pinned to lat/lng (optional name as `q`). */
 export function appleMapsDirectionsUrl(dest: GeoPoint, label?: string): string {
   const params = new URLSearchParams({
-    daddr: label ?? `${dest.lat},${dest.lng}`,
+    daddr: `${dest.lat},${dest.lng}`,
     ll: `${dest.lat},${dest.lng}`,
     dirflg: 'w',
   })
+  if (label?.trim()) {
+    params.set('q', label.trim())
+  }
   return `https://maps.apple.com/?${params.toString()}`
+}
+
+/**
+ * Google Maps search deep-link.
+ * Prefer coordinates; when a label is present, use `name@lat,lng` (search API, not dir).
+ */
+export function googleMapsPlaceUrl(dest: GeoPoint, label?: string): string {
+  const query = label?.trim()
+    ? `${label.trim()} @${dest.lat},${dest.lng}`
+    : `${dest.lat},${dest.lng}`
+  const params = new URLSearchParams({
+    api: '1',
+    query,
+  })
+  return `https://www.google.com/maps/search/?${params.toString()}`
 }
 
 export type LocationSource = 'gps' | 'fallback' | 'manual'

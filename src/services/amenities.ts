@@ -6,13 +6,12 @@ import type {
 } from '../types/poi'
 
 export const AMENITY_ROWS: {
-  key: keyof Omit<AmenityFlags, 'otherNote'>
+  key: keyof Pick<AmenityFlags, 'hotWater' | 'diaperStation' | 'nursingRoom'>
   label: string
 }[] = [
   { key: 'hotWater', label: '調乳用のお湯' },
   { key: 'diaperStation', label: 'おむつ替え台' },
   { key: 'nursingRoom', label: '授乳室' },
-  { key: 'otherFacilities', label: 'その他施設' },
 ]
 
 export function markSymbol(value: AmenityAvailability): string {

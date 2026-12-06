@@ -17,9 +17,11 @@ export interface AmenityFlags {
   diaperStation: AmenityAvailability
   /** 授乳室 */
   nursingRoom: AmenityAvailability
-  /** その他施設（電子レンジなど） */
-  otherFacilities: AmenityAvailability
-  /** Short note when otherFacilities is yes (e.g. 電子レンジ) */
+  /**
+   * Legacy optional fields kept for older enriched JSON.
+   * Not shown in the ○/× UI (調乳用のお湯 / おむつ替え台 / 授乳室 only).
+   */
+  otherFacilities?: AmenityAvailability
   otherNote?: string
 }
 

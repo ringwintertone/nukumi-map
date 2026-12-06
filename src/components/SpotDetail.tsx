@@ -64,8 +64,12 @@ export function SpotDetail({ spot, onClose }: Props) {
 
       <h2 className="spot-detail__name">{spot.name}</h2>
       <p className="spot-detail__address">{spot.address}</p>
-      {spot.venueName && (
-        <p className="spot-detail__venue">施設：{spot.venueName}</p>
+      {(spot.venueName || spot.floor) && (
+        <p className="spot-detail__venue">
+          {spot.venueName ? `施設：${spot.venueName}` : null}
+          {spot.venueName && spot.floor ? ' · ' : null}
+          {spot.floor ? `階：${formatFloor(spot.floor)}` : '階：不明'}
+        </p>
       )}
       {spot.hours && <p className="spot-detail__hours">時間：{spot.hours}</p>}
       {spot.notes && <p className="spot-detail__notes">{spot.notes}</p>}

@@ -32,9 +32,11 @@ function makeIcon(category: string, selected: boolean) {
 function MapController({
   center,
   selected,
+  layoutTick,
 }: {
   center: GeoPoint
   selected: SpotWithDistance | null
+  layoutTick: number
 }) {
   const map = useMap()
 
@@ -50,6 +52,23 @@ function MapController({
     }
   }, [selected?.id, map])
 
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      map.invalidateSize({ animate: false })
+    }, 320)
+    return () => window.clearTimeout(id)
+  }, [layoutTick, map])
+
+  useEffect(() => {
+    const container = map.getContainer()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => {
+      map.invalidateSize({ animate: false })
+    })
+    ro.observe(container)
+    return () => ro.disconnect()
+  }, [map])
+
   return null
 }
 
@@ -58,9 +77,17 @@ interface Props {
   spots: SpotWithDistance[]
   selectedId: string | null
   onSelect: (id: string) => void
+  /** Bumps when outer chrome resizes the map pane (e.g. search collapse). */
+  layoutTick?: number
 }
 
-export function MapView({ center, spots, selectedId, onSelect }: Props) {
+export function MapView({
+  center,
+  spots,
+  selectedId,
+  onSelect,
+  layoutTick = 0,
+}: Props) {
   const selected = useMemo(
     () => spots.find((s) => s.id === selectedId) ?? null,
     [spots, selectedId],
@@ -79,7 +106,11 @@ export function MapView({ center, spots, selectedId, onSelect }: Props) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <MapController center={center} selected={selected} />
+        <MapController
+          center={center}
+          selected={selected}
+          layoutTick={layoutTick}
+        />
 
         <CircleMarker
           center={[center.lat, center.lng]}
