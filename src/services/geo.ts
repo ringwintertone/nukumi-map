@@ -14,6 +14,7 @@ export const AREA_PRESETS: { id: string; label: string; point: GeoPoint }[] = [
   { id: 'roppongi', label: '六本木', point: { lat: 35.6605, lng: 139.7292 } },
   { id: 'ueno', label: '上野', point: { lat: 35.7156, lng: 139.7745 } },
   { id: 'odaiba', label: 'お台場', point: { lat: 35.6273, lng: 139.7745 } },
+  { id: 'skytree', label: 'スカイツリー', point: { lat: 35.7101, lng: 139.8107 } },
   { id: 'yokohama', label: '横浜駅', point: { lat: 35.4657, lng: 139.622 } },
   { id: 'minatomirai', label: 'みなとみらい', point: { lat: 35.4575, lng: 139.632 } },
 ]

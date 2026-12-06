@@ -7,6 +7,8 @@ export function Landing({ onStart, locating }: Props) {
   return (
     <section className="landing">
       <div className="landing__mist" aria-hidden />
+      <div className="landing__blob landing__blob--a" aria-hidden />
+      <div className="landing__blob landing__blob--b" aria-hidden />
       <div className="landing__glow" aria-hidden />
 
       <div className="landing__content">
@@ -17,7 +19,7 @@ export function Landing({ onStart, locating }: Props) {
           授乳室を、すぐ近くに。
         </h1>
         <p className="landing__sub">
-          お出かけ中のパパ・ママへ。いまいる場所から、給湯と授乳のスポットを静かに案内します。
+          お出かけ中のパパ・ママへ。いまいる場所から、給湯と授乳のスポットをやさしく案内します。
         </p>
 
         <button
@@ -30,7 +32,7 @@ export function Landing({ onStart, locating }: Props) {
         </button>
 
         <p className="landing__note">
-          デモ用のサンプルデータで動作します。位置情報が拒否された場合は東京駅周辺を表示します。
+          東京23区・横浜の公開データで動作します。位置情報が拒否された場合は東京駅周辺を表示します。
         </p>
       </div>
     </section>

@@ -1,5 +1,5 @@
 {
-  "total": 1125,
+  "total": 1130,
   "byCategory": {
     "nursing_room": 83,
     "both": 1038,
@@ -74,5 +74,8 @@
     "横浜市磯子区": 1
   },
   "tokyo23Count": 1007,
-  "yokohamaCount": 111
+  "yokohamaCount": 111,
+  "withFloor": 140,
+  "withVenue": 21,
+  "enriched": true
 }
