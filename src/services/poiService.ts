@@ -140,6 +140,12 @@ function mapOverpassElement(el: {
     hours: tags.opening_hours,
     notes: 'OpenStreetMap（ライブ取得）。設備は現地確認を。',
     amenities: ['授乳室'],
+    amenityFlags: {
+      hotWater: 'unknown',
+      diaperStation: 'unknown',
+      nursingRoom: 'yes',
+      otherFacilities: 'unknown',
+    },
     source: 'osm-overpass-live',
   }
 }

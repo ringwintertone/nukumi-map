@@ -3,7 +3,9 @@ import {
   formatDistance,
   googleMapsDirectionsUrl,
 } from '../services/geo'
+import { formatFloor } from '../services/floors'
 import type { SpotWithDistance } from '../types/poi'
+import { AmenityMatrix } from './AmenityMatrix'
 
 const CATEGORY_LABEL: Record<string, string> = {
   hot_water: 'ミルク用のお湯',
@@ -49,6 +51,12 @@ export function SpotCard({ spot, selected, onSelect }: Props) {
               {STATUS_LABEL[spot.openStatus]}
             </span>
           )}
+          {spot.floor && (
+            <span className="spot-floor-badge">{formatFloor(spot.floor)}</span>
+          )}
+          {spot.floorHint && (
+            <span className="spot-floor-hint">{spot.floorHint}</span>
+          )}
         </div>
         <span className="spot-card__distance">{formatDistance(spot.distanceM)}</span>
       </div>
@@ -58,6 +66,8 @@ export function SpotCard({ spot, selected, onSelect }: Props) {
 
       {spot.hours && <p className="spot-card__hours">時間：{spot.hours}</p>}
       {spot.notes && <p className="spot-card__notes">{spot.notes}</p>}
+
+      <AmenityMatrix spot={spot} compact />
 
       <div className="spot-card__actions">
         <a

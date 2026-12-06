@@ -1,12 +1,19 @@
 import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { CategoryTabs } from './components/CategoryTabs'
+import { FloorGuide } from './components/FloorGuide'
 import { Landing } from './components/Landing'
 import { LocationBar } from './components/LocationBar'
+import { SpotDetail } from './components/SpotDetail'
 import { SpotList } from './components/SpotList'
 import {
   type CategoryFilter,
   useNearbySpots,
 } from './hooks/useNearbySpots'
+import {
+  findActiveVenue,
+  nearestInVenue,
+  rankSpotsForFloor,
+} from './services/floors'
 import {
   AREA_PRESETS,
   locateUser,
@@ -36,8 +43,49 @@ export default function App() {
   const [category, setCategory] = useState<CategoryFilter>('all')
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [floorByVenue, setFloorByVenue] = useState<Record<string, string | null>>(
+    {},
+  )
+  const [detailOpen, setDetailOpen] = useState(false)
 
   const { spots, loading, error } = useNearbySpots(center, category, query)
+
+  const mapCenter = useMemo(() => center ?? TOKYO_CENTER, [center])
+
+  const activeVenue = useMemo(() => findActiveVenue(spots), [spots])
+
+  const userFloor =
+    activeVenue != null ? (floorByVenue[activeVenue.venueId] ?? null) : null
+
+  const setUserFloor = useCallback(
+    (floor: string | null) => {
+      if (!activeVenue) return
+      setFloorByVenue((prev) => ({ ...prev, [activeVenue.venueId]: floor }))
+    },
+    [activeVenue],
+  )
+
+  const rankedSpots = useMemo(
+    () =>
+      rankSpotsForFloor(spots, {
+        venueId: activeVenue?.venueId ?? null,
+        userFloor,
+      }),
+    [spots, activeVenue?.venueId, userFloor],
+  )
+
+  const guided = useMemo(
+    () =>
+      activeVenue
+        ? nearestInVenue(rankedSpots, activeVenue.venueId)
+        : null,
+    [activeVenue, rankedSpots],
+  )
+
+  const selectedSpot = useMemo(
+    () => rankedSpots.find((s) => s.id === selectedId) ?? null,
+    [rankedSpots, selectedId],
+  )
 
   const startSearch = useCallback(async () => {
     setLocating(true)
@@ -56,6 +104,7 @@ export default function App() {
     setSource(result.source)
     setLocationLabel(sourceMessage(result.source, result.error))
     setSelectedId(null)
+    setDetailOpen(false)
     setLocating(false)
   }, [])
 
@@ -66,13 +115,23 @@ export default function App() {
     setSource('manual')
     setLocationLabel(`${area.label}付近`)
     setSelectedId(null)
+    setDetailOpen(false)
   }, [])
 
-  const mapCenter = useMemo(() => center ?? TOKYO_CENTER, [center])
+  const selectSpot = useCallback((id: string) => {
+    setSelectedId(id)
+    setDetailOpen(true)
+  }, [])
+
+  const closeDetail = useCallback(() => {
+    setDetailOpen(false)
+  }, [])
 
   if (phase === 'landing') {
     return <Landing onStart={startSearch} locating={locating} />
   }
+
+  const showDetail = detailOpen && selectedSpot
 
   return (
     <div className="app">
@@ -86,7 +145,7 @@ export default function App() {
           >
             ぬくみマップ
           </button>
-          <span className="app-header__tag">サンプルデータ</span>
+          <span className="app-header__tag">公開データ</span>
         </div>
         <CategoryTabs value={category} onChange={setCategory} />
         <LocationBar
@@ -101,23 +160,45 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        <Suspense
-          fallback={<div className="map-shell map-shell--loading">地図を読み込み中…</div>}
-        >
-          <MapView
-            center={mapCenter}
-            spots={spots}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-          />
-        </Suspense>
-        <SpotList
-          spots={spots}
-          loading={loading}
-          error={error}
-          selectedId={selectedId}
-          onSelect={setSelectedId}
-        />
+        <div className="map-pane">
+          <Suspense
+            fallback={
+              <div className="map-shell map-shell--loading">地図を読み込み中…</div>
+            }
+          >
+            <MapView
+              center={mapCenter}
+              spots={rankedSpots}
+              selectedId={selectedId}
+              onSelect={selectSpot}
+            />
+          </Suspense>
+        </div>
+
+        <div className="side-pane">
+          {activeVenue && (
+            <FloorGuide
+              venue={activeVenue}
+              userFloor={userFloor}
+              onFloorChange={setUserFloor}
+              guided={showDetail ? null : guided}
+              onSelectGuided={selectSpot}
+              compact={Boolean(showDetail)}
+            />
+          )}
+
+          {showDetail ? (
+            <SpotDetail spot={selectedSpot} onClose={closeDetail} />
+          ) : (
+            <SpotList
+              spots={rankedSpots}
+              loading={loading}
+              error={error}
+              selectedId={selectedId}
+              onSelect={selectSpot}
+            />
+          )}
+        </div>
       </main>
     </div>
   )

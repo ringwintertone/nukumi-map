@@ -3,6 +3,26 @@ export type SpotCategory = 'hot_water' | 'nursing_room' | 'both'
 
 export type OpenStatus = 'open' | 'closed' | 'unknown'
 
+/** Known / absent / not stated in open data */
+export type AmenityAvailability = 'yes' | 'no' | 'unknown'
+
+/**
+ * Structured amenity availability for detail UI (○ / × / ？).
+ * Prefer deriving from open-data fields; never invent ○.
+ */
+export interface AmenityFlags {
+  /** 調乳用のお湯 */
+  hotWater: AmenityAvailability
+  /** おむつ替え台 */
+  diaperStation: AmenityAvailability
+  /** 授乳室 */
+  nursingRoom: AmenityAvailability
+  /** その他施設（電子レンジなど） */
+  otherFacilities: AmenityAvailability
+  /** Short note when otherFacilities is yes (e.g. 電子レンジ) */
+  otherNote?: string
+}
+
 export interface Spot {
   id: string
   name: string
@@ -16,7 +36,20 @@ export interface Spot {
   /** Free-text hours, e.g. "10:00–21:00" */
   hours?: string
   notes?: string
+  /** Legacy free-text tags — also used for search */
   amenities?: string[]
+  /** Structured ○/×/？ flags for detail UI */
+  amenityFlags?: AmenityFlags
+  /**
+   * Floor label when known (e.g. "6F", "B2").
+   * null/undefined = unknown — UI must not invent a floor.
+   */
+  floor?: string | null
+  /** Groups multi-floor commercial / station complexes */
+  venueId?: string | null
+  venueName?: string | null
+  /** Floors in this venue that have known baby rooms (when known) */
+  venueFloors?: string[] | null
   /** Origin of this record — sample | osm | partner-api | ... */
   source: string
 }
@@ -37,6 +70,8 @@ export interface NearbySearchParams {
 
 export interface SpotWithDistance extends Spot {
   distanceM: number
+  /** Ranking hint when floor-aware sort is active */
+  floorHint?: string
 }
 
 /**

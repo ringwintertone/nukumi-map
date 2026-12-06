@@ -85,8 +85,8 @@ export function MapView({ center, spots, selectedId, onSelect }: Props) {
           center={[center.lat, center.lng]}
           radius={10}
           pathOptions={{
-            color: '#1a6b5c',
-            fillColor: '#3d9b88',
+            color: '#2f6f62',
+            fillColor: '#4f9a88',
             fillOpacity: 0.35,
             weight: 2,
           }}

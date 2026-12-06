@@ -827,6 +827,7 @@ def main() -> None:
     OUT_META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("wrote", OUT_JSON, "total", len(all_spots))
     print(json.dumps(meta, ensure_ascii=False, indent=2))
+    print("next: python3 scripts/enrich-pois.py  # amenityFlags + floor/venue")
 
 
 if __name__ == "__main__":

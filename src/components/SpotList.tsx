@@ -37,7 +37,7 @@ export function SpotList({
 
       {!loading && spots.length === 0 && !error && (
         <p className="spot-list__empty">
-          このあたりに該当するサンプルスポットがありません。エリアを変えてみてください。
+          このあたりに該当するスポットがありません。エリアを変えてみてください。
         </p>
       )}
 
