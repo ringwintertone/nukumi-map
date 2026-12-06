@@ -217,7 +217,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F",
+    "venueId": "venue-futako-rise",
+    "venueName": "二子玉川ライズ",
+    "venueFloors": [
+      "3F"
+    ]
   },
   {
     "id": "curated-tamagawa-takashimaya",
@@ -272,7 +278,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "5F",
+    "venueId": "venue-tamagawa-takashimaya",
+    "venueName": "玉川高島屋S.C.",
+    "venueFloors": [
+      "5F"
+    ]
   },
   {
     "id": "tokyo-flat-1472",
@@ -515,7 +527,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "7F"
   },
   {
     "id": "tokyo-flat-1769",
@@ -539,7 +552,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "2F",
+    "venueId": "venue-lalaterrace-harumi",
+    "venueName": "ららテラス HARUMI FLAG",
+    "venueFloors": [
+      "2F"
+    ]
   },
   {
     "id": "tokyo-flat-92",
@@ -563,7 +582,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "7F",
+    "venueId": "venue-mitsukoshi-nihonbashi",
+    "venueName": "三越日本橋本店",
+    "venueFloors": [
+      "7F"
+    ]
   },
   {
     "id": "tokyo-flat-1730",
@@ -902,7 +927,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "tokyo-flat-1104",
@@ -1097,7 +1123,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "9F",
+    "venueId": "venue-mitsukoshi-ginza",
+    "venueName": "銀座三越",
+    "venueFloors": [
+      "9F"
+    ]
   },
   {
     "id": "tokyo-flat-1894",
@@ -1145,7 +1177,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "6F",
+    "venueId": "venue-takashimaya-nihonbashi",
+    "venueName": "高島屋日本橋店",
+    "venueFloors": [
+      "6F"
+    ]
   },
   {
     "id": "tokyo-flat-1483",
@@ -2108,7 +2146,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "tokyo-flat-1584",
@@ -2972,7 +3011,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F",
+    "venueId": "venue-kitte",
+    "venueName": "KITTE",
+    "venueFloors": [
+      "3F"
+    ]
   },
   {
     "id": "tokyo-flat-88",
@@ -3046,7 +3091,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F",
+    "venueId": "venue-atre-akihabara",
+    "venueName": "アトレ秋葉原",
+    "venueFloors": [
+      "3F"
+    ]
   },
   {
     "id": "tokyo-flat-1550",
@@ -3094,7 +3145,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "tokyo-flat-866",
@@ -3361,7 +3413,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "8F",
+    "venueId": "venue-daimaru-tokyo",
+    "venueName": "大丸東京店",
+    "venueFloors": [
+      "8F"
+    ]
   },
   {
     "id": "tokyo-flat-1282",
@@ -3507,7 +3565,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F",
+    "venueId": "venue-marui-yurakucho",
+    "venueName": "有楽町マルイ",
+    "venueFloors": [
+      "3F"
+    ]
   },
   {
     "id": "tokyo-flat-93",
@@ -3555,7 +3619,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "B1",
+    "venueId": "venue-tokyo-forum",
+    "venueName": "東京国際フォーラム",
+    "venueFloors": [
+      "B1"
+    ]
   },
   {
     "id": "tokyo-flat-864",
@@ -3897,7 +3967,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F",
+    "venueId": "venue-atre-oimachi",
+    "venueName": "アトレ大井町",
+    "venueFloors": [
+      "3F"
+    ]
   },
   {
     "id": "tokyo-flat-1132",
@@ -3921,7 +3997,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "2F",
+    "venueId": "venue-atre-meguro",
+    "venueName": "アトレ目黒",
+    "venueFloors": [
+      "2F"
+    ]
   },
   {
     "id": "tokyo-flat-3",
@@ -5940,7 +6022,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "5F"
   },
   {
     "id": "tokyo-flat-1489",
@@ -6177,6 +6260,13 @@
       "電子レンジ"
     ],
     "source": "official:solamachi",
+    "amenityFlags": {
+      "hotWater": "yes",
+      "diaperStation": "yes",
+      "nursingRoom": "yes",
+      "otherFacilities": "yes",
+      "otherNote": "電子レンジ"
+    },
     "floor": "1F",
     "venueId": "venue-solamachi",
     "venueName": "東京ソラマチ",
@@ -6185,14 +6275,7 @@
       "3F",
       "4F",
       "6F"
-    ],
-    "amenityFlags": {
-      "hotWater": "yes",
-      "diaperStation": "yes",
-      "nursingRoom": "yes",
-      "otherFacilities": "yes",
-      "otherNote": "電子レンジ"
-    }
+    ]
   },
   {
     "id": "curated-solamachi-3f",
@@ -6211,6 +6294,13 @@
       "電子レンジ"
     ],
     "source": "official:solamachi",
+    "amenityFlags": {
+      "hotWater": "yes",
+      "diaperStation": "yes",
+      "nursingRoom": "yes",
+      "otherFacilities": "yes",
+      "otherNote": "電子レンジ"
+    },
     "floor": "3F",
     "venueId": "venue-solamachi",
     "venueName": "東京ソラマチ",
@@ -6219,14 +6309,7 @@
       "3F",
       "4F",
       "6F"
-    ],
-    "amenityFlags": {
-      "hotWater": "yes",
-      "diaperStation": "yes",
-      "nursingRoom": "yes",
-      "otherFacilities": "yes",
-      "otherNote": "電子レンジ"
-    }
+    ]
   },
   {
     "id": "curated-solamachi-4f",
@@ -6245,6 +6328,13 @@
       "電子レンジ"
     ],
     "source": "official:solamachi",
+    "amenityFlags": {
+      "hotWater": "yes",
+      "diaperStation": "yes",
+      "nursingRoom": "yes",
+      "otherFacilities": "yes",
+      "otherNote": "電子レンジ"
+    },
     "floor": "4F",
     "venueId": "venue-solamachi",
     "venueName": "東京ソラマチ",
@@ -6253,14 +6343,7 @@
       "3F",
       "4F",
       "6F"
-    ],
-    "amenityFlags": {
-      "hotWater": "yes",
-      "diaperStation": "yes",
-      "nursingRoom": "yes",
-      "otherFacilities": "yes",
-      "otherNote": "電子レンジ"
-    }
+    ]
   },
   {
     "id": "curated-solamachi-6f",
@@ -6279,6 +6362,13 @@
       "電子レンジ"
     ],
     "source": "official:solamachi",
+    "amenityFlags": {
+      "hotWater": "yes",
+      "diaperStation": "yes",
+      "nursingRoom": "yes",
+      "otherFacilities": "yes",
+      "otherNote": "電子レンジ"
+    },
     "floor": "6F",
     "venueId": "venue-solamachi",
     "venueName": "東京ソラマチ",
@@ -6287,14 +6377,7 @@
       "3F",
       "4F",
       "6F"
-    ],
-    "amenityFlags": {
-      "hotWater": "yes",
-      "diaperStation": "yes",
-      "nursingRoom": "yes",
-      "otherFacilities": "yes",
-      "otherNote": "電子レンジ"
-    }
+    ]
   },
   {
     "id": "tokyo-flat-1134",
@@ -6318,7 +6401,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F"
   },
   {
     "id": "tokyo-flat-1480",
@@ -8185,7 +8269,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "7F",
+    "venueId": "venue-keio-shinjuku",
+    "venueName": "京王百貨店新宿店",
+    "venueFloors": [
+      "7F"
+    ]
   },
   {
     "id": "tokyo-flat-132",
@@ -8918,7 +9008,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "tokyo-flat-1851",
@@ -9787,7 +9878,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "tokyo-flat-1831",
@@ -13331,7 +13423,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "kanagawa-passport-954",
@@ -13377,7 +13470,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "yokohama-hub-24",
@@ -13701,7 +13795,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "4F"
   },
   {
     "id": "kanagawa-passport-338",
@@ -14130,7 +14225,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "kanagawa-passport-50",
@@ -14176,7 +14272,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F"
   },
   {
     "id": "yokohama-hub-9",
@@ -14333,7 +14430,8 @@
       "diaperStation": "no",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "kanagawa-passport-683",
@@ -14399,7 +14497,13 @@
       "diaperStation": "no",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "2F",
+    "venueId": "venue-bay-quarter",
+    "venueName": "横浜ベイクォーター",
+    "venueFloors": [
+      "2F"
+    ]
   },
   {
     "id": "curated-bay-quarter",
@@ -14426,7 +14530,11 @@
       "nursingRoom": "yes",
       "otherFacilities": "yes",
       "otherNote": "電子レンジ"
-    }
+    },
+    "floor": "2F",
+    "venueFloors": [
+      "2F"
+    ]
   },
   {
     "id": "kanagawa-passport-1068",
@@ -14611,7 +14719,11 @@
       "nursingRoom": "yes",
       "otherFacilities": "yes",
       "otherNote": "電子レンジ"
-    }
+    },
+    "floor": "3F",
+    "venueFloors": [
+      "3F"
+    ]
   },
   {
     "id": "kanagawa-passport-436",
@@ -14634,7 +14746,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "curated-queen-mm",
@@ -14661,7 +14774,11 @@
       "nursingRoom": "yes",
       "otherFacilities": "yes",
       "otherNote": "電子レンジ"
-    }
+    },
+    "floor": "2F",
+    "venueFloors": [
+      "2F"
+    ]
   },
   {
     "id": "kanagawa-passport-438",
@@ -14708,7 +14825,11 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "B1",
+    "venueFloors": [
+      "B1"
+    ]
   },
   {
     "id": "yokohama-hub-21",
@@ -14778,7 +14899,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "4F"
   },
   {
     "id": "kanagawa-passport-130",
@@ -14801,7 +14923,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "2F",
+    "venueId": "venue-lumine-yokohama",
+    "venueName": "ルミネ横浜",
+    "venueFloors": [
+      "2F"
+    ]
   },
   {
     "id": "kanagawa-passport-381",
@@ -14941,7 +15069,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F"
   },
   {
     "id": "kanagawa-passport-254",
@@ -15053,7 +15182,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F",
+    "venueId": "venue-tokyu-kohoku",
+    "venueName": "港北東急S.C.",
+    "venueFloors": [
+      "3F"
+    ]
   },
   {
     "id": "kanagawa-passport-64",
@@ -15259,7 +15394,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "3F"
   },
   {
     "id": "kanagawa-passport-1473",
@@ -15305,7 +15441,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "kanagawa-passport-81",
@@ -15349,7 +15486,8 @@
       "diaperStation": "no",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "kanagawa-passport-605",
@@ -15463,7 +15601,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "2F"
   },
   {
     "id": "kanagawa-passport-613",
@@ -18128,15 +18267,15 @@
     }
   },
   {
-    "id": "curated-lalaport-toyosu-main",
-    "name": "ららぽーと豊洲 ベビールーム",
+    "id": "curated-lalaport-toyosu-2f",
+    "name": "ららぽーと豊洲 2F ベビールーム",
     "category": "both",
     "lat": 35.6554,
     "lng": 139.793,
     "address": "東京都江東区豊洲2-4-9",
     "area": "江東区",
     "hours": "店舗営業時間に準ずる",
-    "notes": "複数フロアにベビールームあり（公式案内）。現在階が分かる場合は近い階の案内を優先。",
+    "notes": "複数フロアにベビールームあり（公式案内）。代表として2Fを案内。現在階が分かる場合は近い階を優先。",
     "amenities": [
       "お湯",
       "授乳室",
@@ -18144,21 +18283,21 @@
       "電子レンジ"
     ],
     "source": "official:lalaport-toyosu",
-    "floor": null,
-    "venueId": "venue-lalaport-toyosu",
-    "venueName": "ららぽーと豊洲",
-    "venueFloors": [
-      "1F",
-      "2F",
-      "3F"
-    ],
     "amenityFlags": {
       "hotWater": "yes",
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "yes",
       "otherNote": "電子レンジ"
-    }
+    },
+    "floor": "2F",
+    "venueId": "venue-lalaport-toyosu",
+    "venueName": "ららぽーと豊洲",
+    "venueFloors": [
+      "2F",
+      "1F",
+      "3F"
+    ]
   },
   {
     "id": "tokyo-flat-1136",
@@ -18468,20 +18607,20 @@
       "電子レンジ"
     ],
     "source": "official:ariake-garden",
-    "floor": "4F",
-    "venueId": "venue-ariake-garden",
-    "venueName": "有明ガーデン",
-    "venueFloors": [
-      "4F",
-      "5F"
-    ],
     "amenityFlags": {
       "hotWater": "yes",
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "yes",
       "otherNote": "電子レンジ"
-    }
+    },
+    "floor": "4F",
+    "venueId": "venue-ariake-garden",
+    "venueName": "有明ガーデン",
+    "venueFloors": [
+      "4F",
+      "5F"
+    ]
   },
   {
     "id": "curated-ariake-garden-5f",
@@ -18500,20 +18639,20 @@
       "電子レンジ"
     ],
     "source": "official:ariake-garden",
-    "floor": "5F",
-    "venueId": "venue-ariake-garden",
-    "venueName": "有明ガーデン",
-    "venueFloors": [
-      "4F",
-      "5F"
-    ],
     "amenityFlags": {
       "hotWater": "yes",
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "yes",
       "otherNote": "電子レンジ"
-    }
+    },
+    "floor": "5F",
+    "venueId": "venue-ariake-garden",
+    "venueName": "有明ガーデン",
+    "venueFloors": [
+      "4F",
+      "5F"
+    ]
   },
   {
     "id": "tokyo-flat-1890",
@@ -19045,7 +19184,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "tokyo-flat-1481",
@@ -19142,7 +19282,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "tokyo-flat-843",
@@ -19967,7 +20108,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "2F"
   },
   {
     "id": "curated-omotesando-hills",
@@ -20022,7 +20164,13 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "6F",
+    "venueId": "venue-seibu-shibuya",
+    "venueName": "西武渋谷店",
+    "venueFloors": [
+      "6F"
+    ]
   },
   {
     "id": "tokyo-flat-1278",
@@ -20193,7 +20341,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "5F"
   },
   {
     "id": "curated-roppongi-hills",
@@ -23420,7 +23569,8 @@
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "unknown"
-    }
+    },
+    "floor": "1F"
   },
   {
     "id": "tokyo-flat-1758",
@@ -26949,20 +27099,20 @@
       "電子レンジ"
     ],
     "source": "official:tobu-ikebukuro",
-    "floor": "11F",
-    "venueId": "venue-tobu-ikebukuro",
-    "venueName": "東武百貨店池袋店",
-    "venueFloors": [
-      "7F",
-      "11F"
-    ],
     "amenityFlags": {
       "hotWater": "yes",
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "yes",
       "otherNote": "電子レンジ"
-    }
+    },
+    "floor": "11F",
+    "venueId": "venue-tobu-ikebukuro",
+    "venueName": "東武百貨店池袋店",
+    "venueFloors": [
+      "7F",
+      "11F"
+    ]
   },
   {
     "id": "curated-tobu-ikebukuro-7f",
@@ -26981,20 +27131,20 @@
       "電子レンジ"
     ],
     "source": "official:tobu-ikebukuro",
-    "floor": "7F",
-    "venueId": "venue-tobu-ikebukuro",
-    "venueName": "東武百貨店池袋店",
-    "venueFloors": [
-      "7F",
-      "11F"
-    ],
     "amenityFlags": {
       "hotWater": "yes",
       "diaperStation": "yes",
       "nursingRoom": "yes",
       "otherFacilities": "yes",
       "otherNote": "電子レンジ"
-    }
+    },
+    "floor": "7F",
+    "venueId": "venue-tobu-ikebukuro",
+    "venueName": "東武百貨店池袋店",
+    "venueFloors": [
+      "7F",
+      "11F"
+    ]
   },
   {
     "id": "tokyo-flat-1542",

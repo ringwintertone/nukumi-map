@@ -21,10 +21,6 @@ export function AmenityMatrix({ spot, compact }: Props) {
     >
       {AMENITY_ROWS.map((row) => {
         const value = flags[row.key]
-        const note =
-          row.key === 'otherFacilities' && flags.otherNote
-            ? `（${flags.otherNote}）`
-            : ''
         return (
           <li
             key={row.key}
@@ -36,10 +32,7 @@ export function AmenityMatrix({ spot, compact }: Props) {
             >
               {markSymbol(value)}
             </span>
-            <span className="amenity-matrix__label">
-              {row.label}
-              {note}
-            </span>
+            <span className="amenity-matrix__label">{row.label}</span>
           </li>
         )
       })}
